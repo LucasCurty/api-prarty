@@ -35,8 +35,8 @@ RUN dotnet build --configuration Release --no-restore -o /app/build
 # Publica o projeto criando o executável standalone
 # -c Release: Configuração de release
 # -o /app/publish: Salva os arquivos publicados nesta pasta
-# /no-restore: Não restaura pacotes novamente
-RUN dotnet publish -c Release -o /app/publish /no-restore
+# --no-restore: Não restaura pacotes novamente (restore já foi feito acima)
+RUN dotnet publish -c Release -o /app/publish --no-restore
 
 # =============================================================================
 # FASE 2: RUNTIME
