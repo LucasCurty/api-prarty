@@ -1,0 +1,43 @@
+# .NET Build
+bin/
+obj/
+out/
+
+# .NET User Settings
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+*.psess
+*.sap
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+
+# Rider
+.idea/
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test Results
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
