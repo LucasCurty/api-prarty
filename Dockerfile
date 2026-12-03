@@ -1,6 +1,27 @@
 # =============================================================================
-# DOCKERFILE MULTI-STAGE BUILD PARA API PRARTYS (.NET 10.0)
+# DOCKERFILE MULTI-STAGE BUILD PARA API PRARTYS (.NET 10.0 + ANGULAR 21)
 # =============================================================================
+
+# =============================================================================
+# FASE 0: BUILD DO FRONTEND (ANGULAR)
+# =============================================================================
+# Compila o Angular e grava o resultado em /src/wwwroot
+# (o destino vem do "outputPath" configurado em client/angular.json)
+FROM node:24-alpine AS frontend
+
+WORKDIR /src/client
+
+# Copia apenas os manifests para aproveitar o cache de camadas do npm
+COPY client/package.json client/package-lock.json ./
+
+# Instala as dependências exatamente como no package-lock.json
+RUN npm ci
+
+# Copia o código-fonte do Angular
+COPY client/ ./
+
+# Gera o build de produção em /src/wwwroot
+RUN npm run build
 
 # =============================================================================
 # FASE 1: BUILD
@@ -25,6 +46,9 @@ RUN dotnet restore
 # Copia todo o código-fonte do projeto
 # Isso inclui todos os arquivos .cs, CSS, JS, configurações, etc.
 COPY . .
+
+# Copia o build do Angular gerado na fase 0 para dentro do wwwroot da API
+COPY --from=frontend /src/wwwroot ./wwwroot
 
 # Compila o projeto em modo Release (otimiza o código)
 # --configuration Release: Usa otimizações de produção

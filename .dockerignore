@@ -1,0 +1,20 @@
+# Git e IDEs
+.git
+.gitignore
+.vs
+.idea
+
+# Artefatos de build do .NET
+bin
+obj
+
+# Build do Angular (gerado pelas fases de build)
+wwwroot
+client/dist
+client/.angular
+
+# Dependências do frontend (reinstaladas com npm ci)
+client/node_modules
+
+# Infra local
+docker-compose.yml

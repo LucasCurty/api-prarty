@@ -14,18 +14,13 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+// Serve o build do Angular (client/) publicado em wwwroot
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.UseAuthorization();
 
 app.MapControllers();
-
-// Rota padrão - Ola Mundo
-app.MapGet("/", () =>
-{
-    return Results.Ok(new { message = "ola mundo" });
-})
-.WithName("GetRoot");
 
 // Rota /helth - Status e versão da build
 app.MapGet("/helth", (IHostEnvironment env) =>
@@ -50,7 +45,9 @@ app.MapGet("/helth", (IHostEnvironment env) =>
         timestamp = DateTime.UtcNow
     });
 })
-.WithName("GetHealth")
-.WithOpenApi();
+.WithName("GetHealth");
+
+// Qualquer rota não resolvida cai no index.html do Angular (SPA)
+app.MapFallbackToFile("index.html");
 
 app.Run();

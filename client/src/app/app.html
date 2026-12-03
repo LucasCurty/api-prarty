@@ -1,0 +1,47 @@
+<main class="page">
+  <section class="card">
+    <p class="eyebrow">api-prartys</p>
+    <h1>Hello World</h1>
+    <p class="lead">
+      Angular 21 buildado e servido pelo .NET 10 na mesma origem — sem CORS.
+    </p>
+
+    <div class="status" [class.status--error]="hasError()">
+      @if (health.isLoading()) {
+        <span class="dot dot--loading"></span>
+        <span>Consultando <code>/helth</code>…</span>
+      } @else if (hasError()) {
+        <span class="dot dot--error"></span>
+        <span>Falha ao consultar <code>/helth</code></span>
+      } @else {
+        <span class="dot dot--ok"></span>
+        <span>Backend <strong>{{ health.value()?.status }}</strong></span>
+      }
+    </div>
+
+    @if (health.value(); as data) {
+      <dl class="grid">
+        <div>
+          <dt>status</dt>
+          <dd>{{ data.status }}</dd>
+        </div>
+        <div>
+          <dt>version</dt>
+          <dd>{{ data.version }}</dd>
+        </div>
+        <div>
+          <dt>environment</dt>
+          <dd>{{ data.environment }}</dd>
+        </div>
+        <div>
+          <dt>timestamp</dt>
+          <dd>{{ data.timestamp | date: 'medium' }}</dd>
+        </div>
+      </dl>
+    }
+
+    @if (hasError()) {
+      <pre class="error">{{ errorMessage() }}</pre>
+    }
+  </section>
+</main>

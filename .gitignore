@@ -41,3 +41,9 @@ TestResults/
 *.trx
 *.coverage
 *.coveragexml
+
+# Angular (client/) - o .gitignore do client cobre node_modules e dist
+client/.angular/
+
+# Build do Angular gerado e servido pela API
+wwwroot/
